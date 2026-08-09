@@ -1,0 +1,468 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  /* 防止浏览器默认滚动条干扰 */
+  overflow: hidden;
+}
+
+/* =========================================
+   通用组件与原子类
+========================================= */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.primary-btn {
+  background-color: var(--btn-primary);
+  color: #ffffff;
+  padding: 8px 16px;
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.primary-btn:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+.settings-btn,
+.secondary-btn {
+  background-color: var(--btn-secondary);
+  color: #ffffff;
+  padding: 8px 16px;
+}
+
+.settings-btn:hover,
+.secondary-btn:hover {
+  background-color: var(--btn-secondary-hover);
+  transform: translateY(-1px);
+}
+
+.control-btn,
+.tool-btn,
+.action-btn {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+}
+
+.control-btn:hover,
+.tool-btn:hover,
+.action-btn:hover {
+  border-color: var(--border-focus);
+  color: var(--border-focus);
+  background-color: var(--bg-hover);
+}
+
+.danger-btn {
+  background-color: var(--danger);
+  color: white;
+  padding: 8px 16px;
+}
+
+.danger-btn:hover {
+  background-color: var(--danger-hover);
+  transform: translateY(-1px);
+}
+
+.action-text-btn {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 4px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.action-text-btn:hover {
+  color: var(--border-focus);
+  text-decoration: underline;
+}
+
+.danger-text {
+  color: var(--danger) !important;
+}
+
+.danger-text:hover {
+  color: var(--danger-hover) !important;
+}
+
+/* 输入框 */
+.minimal-input,
+.minimal-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.minimal-textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.minimal-input:focus,
+.minimal-textarea:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.minimal-input:disabled {
+  background-color: var(--bg-list);
+  color: var(--text-muted);
+}
+
+.flex-input {
+  flex: 1;
+}
+
+.mini-input {
+  width: 80px;
+}
+
+.small-input {
+  width: 120px;
+}
+
+.full-width {
+  width: 100%;
+  padding: 10px;
+}
+
+.auto-width {
+  display: inline-block;
+  width: max-content;
+  min-width: 90px;
+  max-width: 400px;
+}
+
+/* =========================================
+   4. 弹窗重构：双栏设置面板
+========================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 600px;
+  max-width: 90vw;
+  min-height: 300px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+}
+
+.settings-modal-content {
+  width: 1000px;
+  max-width: 95vw;
+  height: 85vh;
+}
+
+.modal-header,
+.modal-header-small {
+  padding: 24px 30px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-title);
+}
+
+.modal-header-small {
+  padding: 0;
+  border: none;
+}
+
+.close-btn {
+  background: var(--btn-secondary);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.close-btn:hover {
+  background: var(--btn-secondary-hover);
+}
+
+/* 设置主体包裹层 */
+.settings-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 左侧栏 */
+.settings-sidebar {
+  width: 220px;
+  min-width: 220px;
+  background-color: var(--bg-list);
+  border-right: 1px solid var(--border-color);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-group-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  padding: 0 8px;
+}
+
+.sidebar-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 500;
+  margin-bottom: 4px;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-item:hover {
+  background-color: var(--border-color);
+}
+
+.sidebar-item.active {
+  background-color: var(--bg-panel);
+  color: var(--border-focus);
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+  border-left-color: var(--border-focus);
+}
+
+/* 右侧栏 */
+.settings-main {
+  flex: 1;
+  background-color: var(--bg-panel);
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.panel-title {
+  margin: 0 0 20px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-title);
+}
+
+.preset-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* 细化表单 */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.row-group {
+  display: flex;
+  gap: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.password-wrapper input {
+  border: none;
+  flex: 1;
+  border-radius: 8px 0 0 8px;
+  box-shadow: none;
+}
+
+.password-wrapper input:focus {
+  box-shadow: none;
+}
+
+.password-wrapper:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.toggle-btn {
+  background: transparent;
+  color: var(--border-focus);
+  font-weight: 600;
+  padding: 0 16px;
+  border-left: 1px solid var(--border-color);
+  border-radius: 0 8px 8px 0;
+}
+
+/* 预设管理 Prompt Manager */
+.prompt-manager {
+  background-color: var(--bg-list);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.prompt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.prompt-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prompt-item {
+  display: flex;
+  gap: 16px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.prompt-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 40px;
+}
+
+.sort-btn {
+  background: var(--bg-list);
+  padding: 4px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sort-btn:hover:not(:disabled) {
+  background: var(--border-color);
+  color: var(--text-main);
+}
+
+.prompt-content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prompt-row {
+  display: flex;
+  gap: 12px;
+}
+
+.placeholder-hint {
+  font-size: 13px;
+  color: var(--border-focus);
+  font-weight: 600;
+  padding: 12px;
+  background: #eff6ff;
+  border-radius: 8px;
+  border: 1px dashed var(--border-focus);
+}
+
+.modal-footer {
+  padding: 24px 30px;
+  background-color: var(--bg-app);
+  border-radius: 0 0 16px 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+/*FOLLOW 用*/
+.follow-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: auto;
+  
+
+}
+
+.follow-btn:hover {
+  background: var(--bg-hover);
+}
+
+.follow-btn.followed {
+  color: #eab308; /* 金黄色 */
+  border-color: #fef08a;
+  background: #fef9c3;
+  font-weight: 600;
+}
